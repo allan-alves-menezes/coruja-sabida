@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coruja Sabida: jogos para crianças e apoio a professores</title>
+<meta name="description" content="Jogos, quiz, desenhos para colorir e histórias para crianças de 6 a 12 anos, com fichas e orientações para professores.">
+<meta name="claude:search" content="Site educativo com jogos de matemática, quiz, colorir e história para crianças, e área de professores com fichas e sequências didáticas.">
+<link rel="icon" href="img/coruja.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a href="#inicio"><img src="img/coruja.svg" alt="Coruja mascote do Coruja Sabida" width="48" height="48"> Coruja Sabida</a></header>
+<nav><a href="#inicio">🏠 Início</a><a href="#criancas">🎈 Crianças</a><a href="#professores">🍎 Professores</a></nav>
+<main>
+<section id="inicio"><h1>Quem vai usar?</h1>
+<div class="grade"><a class="cartao rosa" href="#criancas">🎈<b>Sou criança</b>Jogar e aprender</a><a class="cartao azul" href="#professores">🍎<b>Sou professor</b>Planejar a aula</a></div></section>
+
+<section id="criancas"><h1>Vamos brincar!</h1>
+<div class="grade"><a class="cartao verde" href="contas.html">➕<b>Contas</b></a><a class="cartao amarelo" href="#quiz">❓<b>Quiz</b></a><a class="cartao rosa" href="#colorir">🖍️<b>Colorir</b></a><a class="cartao azul" href="#historia">📖<b>História</b></a><a class="cartao roxo" href="#desafio">⭐<b>Desafio</b></a></div></section>
+
+<section id="quiz"><h1>Quiz</h1><div data-jogo="quiz"></div></section>
+<section id="desafio"><h1>Desafio das estrelas</h1><p>Junte 10 estrelas. Sem pressa!</p><div data-jogo="desafio"></div></section>
+<section id="historia"><h1>A feira da coruja Nina</h1><div data-jogo="historia"></div></section>
+
+<section id="colorir"><h1>Pinte a casa</h1><p>Escolha uma cor e toque no desenho.</p><div id="cores"></div>
+<svg id="desenho" viewBox="0 0 200 180" role="img" aria-label="Desenho de casa, sol e árvore para colorir">
+<circle tabindex="0" cx="170" cy="28" r="18"/><path tabindex="0" d="M20 85 70 40l50 45z"/><rect tabindex="0" x="30" y="85" width="80" height="70"/><rect tabindex="0" x="58" y="112" width="24" height="43"/><rect tabindex="0" x="38" y="96" width="16" height="16"/><rect tabindex="0" x="153" y="110" width="12" height="45"/><circle tabindex="0" cx="159" cy="92" r="27"/><rect tabindex="0" x="0" y="155" width="200" height="25"/></svg>
+<p><button id="limpar">Recomeçar</button></p></section>
+
+<section id="professores"><h1>Área do professor</h1>
+<p>Toque em um tema para abrir.</p>
+<details><summary>🧒 Desenvolvimento e orientações</summary><ul><li><b>6 a 7 anos:</b> use material concreto (tampinhas, palitos), blocos curtos e muita oralidade.</li><li><b>8 a 9 anos:</b> explore estratégias de cálculo, jogos em dupla e registro por desenho.</li><li><b>10 a 12 anos:</b> proponha problemas com mais etapas e peça que justifiquem o raciocínio.</li></ul><p>As idades são referências; cada criança tem seu ritmo.</p></details>
+<details><summary>💡 Banco de ideias</summary><ul><li><b>Mercadinho:</b> comprar e dar troco com dinheiro de papel.</li><li><b>Bingo das contas:</b> sorteie a operação, marque o resultado.</li><li><b>Caça às formas:</b> fotografar ou desenhar formas na escola.</li><li><b>Trilha no chão:</b> avançar somando dois dados.</li></ul></details>
+<details><summary>🗺️ Sequência didática: multiplicação (4 aulas)</summary><ol><li>Agrupar objetos em grupos iguais.</li><li>Organizar em fileiras e colunas e registrar.</li><li>Jogar em duplas e comparar estratégias.</li><li>Criar e resolver problemas do cotidiano.</li></ol></details>
+<details><summary>📝 Avaliação</summary><ul><li>Observe como a criança pensa, não só o resultado.</li><li>Registre: resolve com apoio, resolve sozinha, explica a um colega.</li><li>Devolva comentários específicos e sem comparar alunos.</li></ul></details>
+<details><summary>🤝 Diferentes perfis</summary><ul><li><b>Precisa de mais tempo:</b> menos itens, sem cronômetro.</li><li><b>Se distrai com facilidade:</b> uma instrução por vez e pausas.</li><li><b>Avança rápido:</b> desafios abertos, sem só repetir contas.</li><li><b>Tímida:</b> comece em duplas.</li></ul><p>São estratégias de sala, não diagnósticos. Siga o plano individual do aluno e a equipe de apoio.</p></details>
+<details open><summary>🖨️ Ficha imprimível</summary><p><label>Operação <select id="fop"><option value="+">Soma</option><option value="−">Subtração</option><option value="×">Multiplicação</option><option value="÷">Divisão</option></select></label> <label>Maior número <select id="fmax"><option>10</option><option>20</option><option>100</option></select></label> <label><input type="checkbox" id="fgab"> Com gabarito</label></p><button id="gerar">Nova ficha</button> <button id="imprimir">Imprimir</button><div id="ficha"></div></details>
+<details><summary>📅 Meu planejamento</summary><p>Fica salvo só neste aparelho. Não escreva dados de alunos.</p><textarea id="plano" rows="8" aria-label="Planejamento" placeholder="Objetivo, materiais, passos, como avaliar"></textarea></details>
+</section>
+</main>
+<footer>Sem anúncios, sem cadastro e sem links externos.</footer>
+<script src="js/script.js"></script>
+</body></html>

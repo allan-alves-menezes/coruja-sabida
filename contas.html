@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coruja Sabida</title>
+<meta name="claude:search" content="Jogo de matemática para crianças com soma, subtração, multiplicação e divisão. Tem modos individual, grupo e times no mesmo aparelho, placar e conquistas.">
+<link rel="stylesheet" href="css/contas.css">
+</head>
+<body><main>
+<p><a href="index.html#criancas">← Voltar</a></p>
+<div id="aviso" role="status" hidden></div>
+<h1>Coruja Sabida</h1>
+<p>Resolva e responda: a próxima conta aparece sozinha.</p>
+<div class="modos"><button data-modo="individual">🧑 Individual</button><button data-modo="grupo">👥 Grupo</button><button data-modo="time">⚽ Time</button></div>
+<div id="montar" hidden><p id="ajuda"></p><textarea id="nomes" rows="5" aria-label="Nomes"></textarea><button id="comecar">Começar</button></div>
+<div id="jogo">
+<div class="ops">
+<button data-op="misto" style="grid-column:1/-1;font-size:1rem">Misturado</button>
+<button data-op="soma" aria-label="Soma">+</button><button data-op="subtracao" aria-label="Subtração">−</button><button data-op="multiplicacao" aria-label="Multiplicação">×</button><button data-op="divisao" aria-label="Divisão">÷</button>
+</div>
+<select id="nivel" aria-label="Nível"><option value="0">Fácil</option><option value="1">Médio</option><option value="2">Difícil</option></select>
+<p id="vez" aria-live="polite"></p>
+<p id="conta" aria-live="polite"></p>
+<form><input id="resp" inputmode="numeric" autocomplete="off" aria-label="Sua resposta" placeholder="Sua resposta"><button id="enviar">Responder</button></form>
+<p id="msg" aria-live="polite"></p>
+<p>Acertos: <b id="a">0</b> &nbsp; Erros: <b id="e">0</b></p>
+<p>Sequência atual: <b id="s">0</b></p>
+<ul id="tabela"></ul>
+<button id="zerar">Zerar placar</button> <button id="trocar" type="button">Nomes</button>
+<h2 id="dono">Conquistas</h2>
+<ul id="conquistas"></ul>
+</div>
+<noscript>Ative o JavaScript para jogar.</noscript>
+</main>
+<script src="js/contas.js"></script>
+</body></html>

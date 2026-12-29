@@ -1,0 +1,34 @@
+/* cores e base */
+*{box-sizing:border-box}
+body{margin:0;font:1.15rem/1.5 "Comic Neue",ui-rounded,system-ui,sans-serif;color:#2b2d6e;background:linear-gradient(160deg,#e3f4ff,#f3eaff 55%,#fff3dc) fixed}
+header,nav,main,footer{max-width:900px;margin:auto;padding:10px 16px}
+header a{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.4rem;text-decoration:none;color:#5b45c9}
+/* menu com botões grandes */
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav a,button{display:block;min-height:52px;padding:12px;border:0;border-radius:16px;background:#5b45c9;color:#fff;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+button{display:inline-block}
+:focus-visible{outline:4px solid #ff9f1c}
+/* cartões */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.cartao{display:flex;flex-direction:column;align-items:center;padding:24px 12px;border-radius:24px;font-size:2.5rem;text-decoration:none;color:#2b2d6e;text-align:center;transition:transform .3s}
+.cartao b{font-size:1.4rem}.cartao:hover{transform:translateY(-4px) rotate(-1deg)}
+.rosa{background:#ffc4ec}.azul{background:#b9e4ff}.verde{background:#b9f6a8}.amarelo{background:#ffe566}.roxo{background:#dcccff}
+section{animation:entra .4s}@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+/* jogos */
+.pergunta{font-size:1.8rem;font-weight:800;background:#fff;border-radius:20px;padding:16px}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opcoes button{font-size:1.5rem}
+.retorno{font-weight:800;min-height:1.5em;padding:8px;border-radius:12px}.ok{background:#b9f6a8}.no{background:#ffcf8a}
+#cores button{width:52px;margin:4px;border:4px solid #fff;border-radius:50%}
+#cores button[aria-pressed=true]{border-color:#222}
+#desenho{width:100%;max-width:600px;background:#fff;border-radius:20px}
+#desenho *{fill:#fff;stroke:#2b2d6e;stroke-width:2;cursor:pointer}
+/* professores */
+details{background:#fff;border-radius:16px;padding:12px 16px;margin:10px 0}
+summary{font-weight:800;cursor:pointer}
+select,textarea{font:inherit;width:100%;max-width:100%;padding:10px;border:2px solid #8f86d8;border-radius:12px}
+#ficha{columns:2;margin-top:16px}#ficha h3{column-span:all}#ficha p{break-inside:avoid}
+img{max-width:100%}
+/* impressão: só a ficha */
+@media print{body{background:#fff}header,nav,footer,section>:not(details),details:not(:has(#ficha)),details>:not(#ficha){display:none}details{padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

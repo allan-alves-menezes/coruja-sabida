@@ -1,0 +1,50 @@
+
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#17325c;background:#fbfdff linear-gradient(#cfe0f5 1px,transparent 1px) 0 0/28px 28px;min-height:100vh}
+body::after{content:"";position:fixed;top:0;bottom:0;left:14px;width:2px;background:#e5677a}
+main{max-width:420px;margin:auto;padding:24px 20px 24px 32px}
+h1{margin:0 0 4px}
+button,input,select{font:inherit;color:inherit;border:2px solid #17325c;border-radius:6px;background:#fff;padding:10px}
+button{cursor:pointer}
+button[aria-pressed=true],#enviar{background:#17325c;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #e5677a}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.ops button{font-size:1.6rem}
+select,input{width:100%;min-width:0}
+#conta{font-size:3.4rem;text-align:center;margin:28px 0 16px;font-weight:700}
+form{display:flex;gap:8px}
+#msg{min-height:3em;font-size:1.2rem;font-weight:700}
+.ok{color:#17784a}.no{color:#b3243b}
+#aviso{position:fixed;z-index:2;left:16px;right:16px;top:12px;max-width:420px;margin:auto;padding:14px;border-radius:10px;background:#ffe9a8;border:2px solid #17325c;font-weight:700;white-space:pre-line}
+#conquistas{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#conquistas li{border:2px dashed #9aabc4;border-radius:8px;padding:8px;background:#fff;color:#5b6b85}
+#conquistas li.ganha{border:2px solid #17325c;background:#ffe9a8;color:#17325c}
+/* cores para crianças */
+body{color:#2b2d6e;background:linear-gradient(160deg,#e3f4ff,#f3eaff 55%,#fff3dc) fixed}
+body::after{display:none}
+main{padding:20px 16px}
+h1{color:#6b3fc4;text-align:center}
+h1+p,h2{text-align:center}
+button,input,select{border-color:#8f86d8;border-radius:16px}
+:focus-visible{outline:3px solid #6b3fc4}
+button[aria-pressed=true],#enviar{background:#5b45c9;border-color:#5b45c9;color:#fff}
+[data-op=soma]{background:#c9f2d3}[data-op=subtracao]{background:#cfe6ff}
+[data-op=multiplicacao]{background:#ead6ff}[data-op=divisao]{background:#ffe3b8}
+.ops button[aria-pressed=true]{background:#5b45c9}
+#conta{background:#fff;border-radius:24px;padding:14px 4px;box-shadow:0 4px 0 #d5ccf5}
+.n1{color:#1769c2}.n2{color:#b0238f}.sinal{color:#5b45c9}
+#msg{min-height:3.6em;border-radius:16px;padding:10px;text-align:center}
+#msg:empty{visibility:hidden}
+.ok{color:#14532d;background:#b9f6a8}.no{color:#7a3b00;background:#ffcf8a}
+#conquistas li{border-radius:16px}
+#conquistas li.ganha:nth-child(3n+1){background:#ffe566}
+#conquistas li.ganha:nth-child(3n+2){background:#9fe8ff}
+#conquistas li.ganha:nth-child(3n){background:#ffc4ec}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+textarea{width:100%;font:inherit;padding:10px;border:2px solid #8f86d8;border-radius:16px}
+#vez{text-align:center;font-weight:700;font-size:1.3rem;color:#6b3fc4}
+#tabela{list-style:none;padding:0}#tabela li{background:#fff;border:2px solid #d5ccf5;border-radius:12px;padding:8px;margin:6px 0;white-space:pre-wrap}
+#tabela li.vez{background:#ffe566;border-color:#6b3fc4}
+
+#aviso[hidden],[hidden]{display:none!important}
