@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogar online - Coruja Sabida</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#17325c;background:#fbfdff linear-gradient(#cfe0f5 1px,transparent 1px) 0 0/28px 28px;min-height:100vh}
+body::after{content:"";position:fixed;top:0;bottom:0;left:14px;width:2px;background:#e5677a}
+main{max-width:420px;margin:auto;padding:24px 20px 24px 32px}
+h1{margin:0 0 4px}
+button,input,select{font:inherit;color:inherit;border:2px solid #17325c;border-radius:6px;background:#fff;padding:10px}
+button{cursor:pointer}
+button[aria-pressed=true],#enviar{background:#17325c;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #e5677a}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.ops button{font-size:1.6rem}
+select,input{width:100%;min-width:0}
+#conta{font-size:3.4rem;text-align:center;margin:28px 0 16px;font-weight:700}
+form{display:flex;gap:8px}
+#msg{min-height:3em;font-size:1.2rem;font-weight:700}
+.ok{color:#17784a}.no{color:#b3243b}
+#aviso{position:fixed;z-index:2;left:16px;right:16px;top:12px;max-width:420px;margin:auto;padding:14px;border-radius:10px;background:#ffe9a8;border:2px solid #17325c;font-weight:700;white-space:pre-line}
+#conquistas{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#conquistas li{border:2px dashed #9aabc4;border-radius:8px;padding:8px;background:#fff;color:#5b6b85}
+#conquistas li.ganha{border:2px solid #17325c;background:#ffe9a8;color:#17325c}
+/* cores para crianças */
+body{color:#2b2d6e;background:linear-gradient(160deg,#e3f4ff,#f3eaff 55%,#fff3dc) fixed}
+body::after{display:none}
+main{padding:20px 16px}
+h1{color:#6b3fc4;text-align:center}
+h1+p,h2{text-align:center}
+button,input,select{border-color:#8f86d8;border-radius:16px}
+:focus-visible{outline:3px solid #6b3fc4}
+button[aria-pressed=true],#enviar{background:#5b45c9;border-color:#5b45c9;color:#fff}
+[data-op=soma]{background:#c9f2d3}[data-op=subtracao]{background:#cfe6ff}
+[data-op=multiplicacao]{background:#ead6ff}[data-op=divisao]{background:#ffe3b8}
+.ops button[aria-pressed=true]{background:#5b45c9}
+#conta{background:#fff;border-radius:24px;padding:14px 4px;box-shadow:0 4px 0 #d5ccf5}
+.n1{color:#1769c2}.n2{color:#b0238f}.sinal{color:#5b45c9}
+#msg{min-height:3.6em;border-radius:16px;padding:10px;text-align:center}
+#msg:empty{visibility:hidden}
+.ok{color:#14532d;background:#b9f6a8}.no{color:#7a3b00;background:#ffcf8a}
+#conquistas li{border-radius:16px}
+#conquistas li.ganha:nth-child(3n+1){background:#ffe566}
+#conquistas li.ganha:nth-child(3n+2){background:#9fe8ff}
+#conquistas li.ganha:nth-child(3n){background:#ffc4ec}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+textarea{width:100%;font:inherit;padding:10px;border:2px solid #8f86d8;border-radius:16px}
+#vez{text-align:center;font-weight:700;font-size:1.3rem;color:#6b3fc4}
+#tabela{list-style:none;padding:0}#tabela li{background:#fff;border:2px solid #d5ccf5;border-radius:12px;padding:8px;margin:6px 0;white-space:pre-wrap}
+#tabela li.vez{background:#ffe566;border-color:#6b3fc4}
+</style></head><body><main>
+<p><a href="index.html">← Voltar</a></p>
+<h1>Jogar online</h1>
+<div id="lobby"><p id="info">Crie uma sala e convide quem você conhece.</p>
+<p><select id="time" aria-label="Seu time"><option>Leões</option><option>Tigres</option></select></p>
+<button id="grupo">👥 Criar grupo</button> <button id="times">⚽ Criar times</button> <button id="entrar" hidden>Entrar na sala</button></div>
+<div id="jogo" hidden>
+<p>Convite: <input id="link" readonly aria-label="Link de convite"><button id="copiar">🔗 Copiar link de convite</button></p>
+<p><select id="op" aria-label="Operação"><option value="misto">Misturado</option><option value="soma">Soma</option><option value="subtracao">Subtração</option><option value="multiplicacao">Multiplicação</option><option value="divisao">Divisão</option></select></p>
+<p><select id="nivel" aria-label="Nível"><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option></select></p>
+<p id="vez"></p><p id="conta">…</p>
+<form><input id="resp" inputmode="numeric" autocomplete="off" aria-label="Sua resposta" placeholder="Sua resposta"><button id="enviar">Responder</button></form>
+<p id="msg" aria-live="polite"></p><p id="aviso2" role="status"></p><ul id="tabela"></ul></div>
+<p id="erro" class="no" role="alert" hidden></p>
+</main><script>
+const SERVIDOR="https://caderno-de-contas-allan.netlify.app";
+const API=location.protocol.startsWith("http")?"":SERVIDOR;
+const BASE=API||location.origin;
+const $=id=>document.getElementById(id);
+const convite=new URLSearchParams(location.search).get("sala");
+let sala,ocupado=false;
+async function api(caminho,corpo){
+  const r=await fetch(API+"/api/salas"+caminho,{method:corpo?"POST":"GET",body:corpo&&JSON.stringify(corpo),
+    headers:{"Content-Type":"application/json",...(sala&&{"x-token":sala.token})}});
+  const d=await r.json();
+  if(!r.ok)throw Error(typeof d.detail==="string"?d.detail:"Não deu certo. Tente de novo.");
+  $("erro").hidden=true;return d;
+}
+function falha(e){$("erro").hidden=false;$("erro").textContent=e instanceof TypeError?"Sem conexão com o servidor. Verifique a internet e tente de novo.":e.message;}
+function tabela(d){
+  $("tabela").replaceChildren(...d.placar.map(p=>{const li=document.createElement("li");
+    li.textContent=`${p.nome}: ✅ ${p.a}  🟠 ${p.e}\n${p.ganhas.join(" · ")}`;return li;}));
+}
+async function proxima(){
+  try{
+    const d=await api(`/${sala.codigo}/pergunta?operacao=${$("op").value}&nivel=${$("nivel").value}`);
+    $("conta").textContent=d.pergunta;$("vez").textContent=`Você é ${d.voce}`;
+    $("msg").textContent=$("aviso2").textContent="";$("msg").className="";$("resp").value="";
+    ocupado=false;$("enviar").disabled=false;$("resp").focus();
+  }catch(e){falha(e);setTimeout(proxima,4000);}
+}
+async function comecar(caminho,modo){
+  try{
+    sala=await api(caminho,{modo,time:$("time").value});
+    try{sessionStorage.setItem("sala",JSON.stringify(sala));}catch(e){}
+    abrir();
+  }catch(e){falha(e)}
+}
+function abrir(){
+  $("lobby").hidden=true;$("jogo").hidden=false;
+  $("link").value=`${BASE}/online.html?sala=${sala.codigo}`;
+  proxima();atualizar();
+}
+async function atualizar(){
+  try{tabela(await api("/"+sala.codigo));}catch(e){falha(e)}
+  setTimeout(atualizar,3000);
+}
+$("grupo").onclick=()=>comecar("","grupo");
+$("times").onclick=()=>comecar("","time");
+$("entrar").onclick=()=>comecar(`/${convite}/entrar`,"grupo");
+$("copiar").onclick=()=>{$("link").select();document.execCommand("copy");$("copiar").textContent="Link copiado!";};
+document.querySelector("form").onsubmit=async ev=>{
+  ev.preventDefault();
+  const t=$("resp").value.trim();
+  if(ocupado||!/^\d+$/.test(t))return;
+  ocupado=true;$("enviar").disabled=true;
+  try{
+    const d=await api(`/${sala.codigo}/resposta`,{resposta:Number(t)});
+    $("msg").className=d.correta?"ok":"no";
+    $("msg").textContent=d.correta?"🎉 Uau! Você acertou!":`🧡 Quase! A resposta certa é ${d.resposta_correta}. Vamos para a próxima!`;
+    $("aviso2").textContent=d.novas.length?"Conquista desbloqueada: "+d.novas.join(", "):"";
+    tabela(d);setTimeout(proxima,d.correta?1500:3500);
+  }catch(e){falha(e);ocupado=false;$("enviar").disabled=false;}
+};
+try{const s=JSON.parse(sessionStorage.getItem("sala"));if(s&&(!convite||convite===s.codigo))sala=s;}catch(e){}
+if(sala)abrir();
+else if(convite){$("grupo").hidden=$("times").hidden=true;$("entrar").hidden=false;$("info").textContent="Você recebeu um convite! Em sala de times, escolha o seu.";}
+</script><script>
+// brilho no acerto e carinha triste no erro: observa a mensagem do jogo
+(() => {
+  const msg = document.getElementById("msg");
+  const css = document.createElement("style");
+  css.textContent = `#festa{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#festa.brilho{background:radial-gradient(circle,#fffbe0 0,#b9f6a8cc 35%,transparent 70%);animation:clarao 1.4s ease-out forwards}
+#festa span{position:absolute;font-size:2.4rem;animation:voar 1.3s ease-out forwards}
+#festa b{font-size:6rem;animation:pulo .6s ease-out}
+#festa.triste b{background:#ffd9a3;border-radius:50%;padding:0 20px;animation:balanco .9s ease-in-out}
+@keyframes clarao{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes voar{from{transform:translate(0,0) scale(.2)}to{transform:translate(var(--x),var(--y)) scale(1.3) rotate(180deg);opacity:0}}
+@keyframes pulo{from{transform:scale(0)}70%{transform:scale(1.3)}}
+@keyframes balanco{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){#festa,#festa *{animation:none!important}#festa span{display:none}}`;
+  document.head.append(css);
+  let fim;
+  function efeito(certo) {
+    document.getElementById("festa")?.remove();
+    clearTimeout(fim);
+    const f = document.createElement("div");
+    f.id = "festa"; f.className = certo ? "brilho" : "triste"; f.setAttribute("aria-hidden", "true");
+    f.innerHTML = `<b>${certo ? "🤩" : "😔"}</b>`;
+    for (let i = 0; certo && i < 18; i++) {
+      const s = document.createElement("span"), ang = i / 18 * 2 * Math.PI, r = 110 + (i % 3) * 60;
+      s.textContent = ["✨", "⭐", "🌟"][i % 3];
+      s.style.setProperty("--x", Math.cos(ang) * r + "px");
+      s.style.setProperty("--y", Math.sin(ang) * r + "px");
+      f.append(s);
+    }
+    document.body.append(f);
+    fim = setTimeout(() => f.remove(), certo ? 1400 : 1800);
+  }
+  new MutationObserver(() => {
+    if (msg.classList.contains("ok")) efeito(true);
+    else if (msg.classList.contains("no") && msg.textContent.includes("Quase")) efeito(false);
+  }).observe(msg, { childList: true });
+})();
+</script>
+</body></html>

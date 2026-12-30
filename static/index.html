@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coruja Sabida</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#17325c;background:#fbfdff linear-gradient(#cfe0f5 1px,transparent 1px) 0 0/28px 28px;min-height:100vh}
+body::after{content:"";position:fixed;top:0;bottom:0;left:14px;width:2px;background:#e5677a}
+main{max-width:420px;margin:auto;padding:24px 20px 24px 32px}
+h1{margin:0 0 4px}
+button,input,select{font:inherit;color:inherit;border:2px solid #17325c;border-radius:6px;background:#fff;padding:10px}
+button{cursor:pointer}
+button[aria-pressed=true],#enviar{background:#17325c;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #e5677a}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.ops button{font-size:1.6rem}
+select,input{width:100%;min-width:0}
+#conta{font-size:3.4rem;text-align:center;margin:28px 0 16px;font-weight:700}
+form{display:flex;gap:8px}
+#msg{min-height:3em;font-size:1.2rem;font-weight:700}
+.ok{color:#17784a}.no{color:#b3243b}
+#aviso{position:fixed;z-index:2;left:16px;right:16px;top:12px;max-width:420px;margin:auto;padding:14px;border-radius:10px;background:#ffe9a8;border:2px solid #17325c;font-weight:700;white-space:pre-line}
+#conquistas{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#conquistas li{border:2px dashed #9aabc4;border-radius:8px;padding:8px;background:#fff;color:#5b6b85}
+#conquistas li.ganha{border:2px solid #17325c;background:#ffe9a8;color:#17325c}
+/* cores para crianças */
+body{color:#2b2d6e;background:linear-gradient(160deg,#e3f4ff,#f3eaff 55%,#fff3dc) fixed}
+body::after{display:none}
+main{padding:20px 16px}
+h1{color:#6b3fc4;text-align:center}
+h1+p,h2{text-align:center}
+button,input,select{border-color:#8f86d8;border-radius:16px}
+:focus-visible{outline:3px solid #6b3fc4}
+button[aria-pressed=true],#enviar{background:#5b45c9;border-color:#5b45c9;color:#fff}
+[data-op=soma]{background:#c9f2d3}[data-op=subtracao]{background:#cfe6ff}
+[data-op=multiplicacao]{background:#ead6ff}[data-op=divisao]{background:#ffe3b8}
+.ops button[aria-pressed=true]{background:#5b45c9}
+#conta{background:#fff;border-radius:24px;padding:14px 4px;box-shadow:0 4px 0 #d5ccf5}
+.n1{color:#1769c2}.n2{color:#b0238f}.sinal{color:#5b45c9}
+#msg{min-height:3.6em;border-radius:16px;padding:10px;text-align:center}
+#msg:empty{visibility:hidden}
+.ok{color:#14532d;background:#b9f6a8}.no{color:#7a3b00;background:#ffcf8a}
+#conquistas li{border-radius:16px}
+#conquistas li.ganha:nth-child(3n+1){background:#ffe566}
+#conquistas li.ganha:nth-child(3n+2){background:#9fe8ff}
+#conquistas li.ganha:nth-child(3n){background:#ffc4ec}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+textarea{width:100%;font:inherit;padding:10px;border:2px solid #8f86d8;border-radius:16px}
+#vez{text-align:center;font-weight:700;font-size:1.3rem;color:#6b3fc4}
+#tabela{list-style:none;padding:0}#tabela li{background:#fff;border:2px solid #d5ccf5;border-radius:12px;padding:8px;margin:6px 0;white-space:pre-wrap}
+#tabela li.vez{background:#ffe566;border-color:#6b3fc4}
+</style>
+</head>
+<body><main>
+<div id="aviso" role="status" hidden></div>
+<h1>Coruja Sabida</h1>
+<p>Resolva e responda: a próxima conta aparece sozinha.</p>
+<div class="modos"><button data-modo="individual">🧑 Individual</button><button data-modo="grupo">👥 Grupo</button><button data-modo="time">⚽ Time</button></div>
+<p><a href="online.html">🔗 Jogar online com link de convite</a></p>
+<div id="montar" hidden><p id="ajuda"></p><textarea id="nomes" rows="5" aria-label="Nomes"></textarea><button id="comecar">Começar</button></div>
+<div id="jogo">
+<div class="ops">
+<button data-op="misto" style="grid-column:1/-1;font-size:1rem">Misturado</button>
+<button data-op="soma" aria-label="Soma">+</button><button data-op="subtracao" aria-label="Subtração">−</button><button data-op="multiplicacao" aria-label="Multiplicação">×</button><button data-op="divisao" aria-label="Divisão">÷</button>
+</div>
+<select id="nivel" aria-label="Nível"><option value="0">Fácil</option><option value="1">Médio</option><option value="2">Difícil</option></select>
+<p id="vez" aria-live="polite"></p>
+<p id="conta" aria-live="polite"></p>
+<form><input id="resp" inputmode="numeric" autocomplete="off" aria-label="Sua resposta" placeholder="Sua resposta"><button id="enviar">Responder</button></form>
+<p id="msg" aria-live="polite"></p>
+<p>Acertos: <b id="a">0</b> &nbsp; Erros: <b id="e">0</b></p>
+<p>Sequência atual: <b id="s">0</b></p>
+<ul id="tabela"></ul>
+<button id="zerar">Zerar placar</button> <button id="trocar" type="button">Nomes</button>
+<h2 id="dono">Conquistas</h2>
+<ul id="conquistas"></ul>
+</div>
+<noscript>Ative o JavaScript para jogar.</noscript>
+</main>
+<script>
+const sorteio=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+
+// Cada agente é independente: tem seus limites e sua própria lógica.
+const agenteSoma={limites:[10,100,1000],gerar(n){
+  const m=this.limites[n],a=sorteio(1,m),b=sorteio(1,m);
+  return {texto:`${a} + ${b}`,resposta:a+b};
+}};
+const agenteSubtracao={limites:[10,100,1000],gerar(n){ // nunca dá negativo
+  const m=this.limites[n],x=sorteio(1,m),y=sorteio(1,m),a=Math.max(x,y),b=Math.min(x,y);
+  return {texto:`${a} − ${b}`,resposta:a-b};
+}};
+const agenteMultiplicacao={limites:[5,10,25],gerar(n){
+  const m=this.limites[n],a=sorteio(2,m),b=sorteio(2,m);
+  return {texto:`${a} × ${b}`,resposta:a*b};
+}};
+const agenteDivisao={limites:[5,10,25],gerar(n){ // sempre exata
+  const m=this.limites[n],d=sorteio(2,m),q=sorteio(2,m);
+  return {texto:`${d*q} ÷ ${d}`,resposta:q};
+}};
+const agentes={soma:agenteSoma,subtracao:agenteSubtracao,multiplicacao:agenteMultiplicacao,divisao:agenteDivisao};
+
+const $=id=>document.getElementById(id);
+const CONQUISTAS=[
+  ["primeiro","🎓 Primeiro Acerto",p=>p.a>=1],["a10","⭐ 10 Acertos",p=>p.a>=10],
+  ["a50","🏅 50 Acertos",p=>p.a>=50],["a100","🏆 100 Acertos",p=>p.a>=100],
+  ["s5","🚀 5 acertos seguidos",p=>p.seq>=5],["s10","💎 10 acertos seguidos",p=>p.seq>=10]];
+const novo=(nome,membros=[])=>({nome,membros,a:0,e:0,seq:0,ganhas:[]});
+let estado={modo:"individual",listas:{individual:[novo("Você")],grupo:[],time:[]},turno:{individual:0,grupo:0,time:0}};
+// progresso e nomes ficam salvos só neste aparelho
+try{const d=JSON.parse(localStorage.getItem("caderno2"));if(d&&d.listas&&d.listas.individual.length)estado=d;}catch(e){}
+const salvar=()=>{try{localStorage.setItem("caderno2",JSON.stringify(estado));}catch(e){}};
+let op="misto",agente,atual,respondida,espera,sumir;
+const abertas={};
+const lista=()=>estado.listas[estado.modo];
+const daVez=()=>lista()[estado.turno[estado.modo]%lista().length];
+
+function placar(p=daVez()){
+  const m=estado.modo;
+  $("a").textContent=p.a;$("e").textContent=p.e;$("s").textContent=p.seq;
+  $("tabela").replaceChildren(...(m==="individual"?[]:lista()).map(j=>{
+    const li=document.createElement("li");
+    li.textContent=`${j.nome}: ✅ ${j.a}  🟠 ${j.e}  🏆 ${j.ganhas.length}`;
+    if(j===p)li.className="vez";return li;}));
+  $("dono").textContent=m==="individual"?"Conquistas":`Conquistas: ${p.nome}`;
+  $("conquistas").innerHTML=CONQUISTAS.map(([id,nome])=>p.ganhas.includes(id)?`<li class="ganha">${nome}</li>`:`<li>🔒 ${nome.slice(nome.indexOf(" ")+1)}</li>`).join("");
+}
+function vez(){
+  const p=daVez(),m=estado.modo;
+  if(m==="individual")return "";
+  if(m==="grupo")return `Vez de ${p.nome}`;
+  const quem=p.membros[Math.floor(estado.turno.time/lista().length)%p.membros.length];
+  return `Vez do time ${p.nome}${quem?": "+quem:""}`;
+}
+function mostrar(){
+  clearTimeout(espera);
+  if(op==="misto"){
+    const outros=Object.keys(agentes).filter(k=>k!==agente);
+    agente=outros[sorteio(0,outros.length-1)];
+  }else agente=op;
+  const chave=agente+$("nivel").value,antes=atual&&atual.texto;
+  atual=op!=="misto"&&abertas[chave];
+  while(!atual||atual.texto===antes&&!abertas[chave])atual=agentes[agente].gerar(+$("nivel").value);
+  if(op!=="misto")abertas[chave]=atual;
+  respondida=false;
+  const [x,sinal,y]=atual.texto.split(" ");
+  $("conta").innerHTML=`<span class="n1">${x}</span> <span class="sinal">${sinal}</span> <span class="n2">${y}</span>`;
+  $("vez").textContent=vez();
+  $("msg").textContent="";$("msg").className="";$("resp").value="";$("enviar").disabled=false;
+  document.querySelectorAll("[data-op]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.op===op));
+  placar();
+}
+function conferir(p){
+  const novas=CONQUISTAS.filter(([id,,vale])=>!p.ganhas.includes(id)&&vale(p));
+  if(!novas.length)return;
+  novas.forEach(c=>p.ganhas.push(c[0]));
+  $("aviso").textContent=`Conquista desbloqueada${estado.modo==="individual"?"":" por "+p.nome}!\n`+novas.map(c=>c[1]).join("\n");
+  $("aviso").hidden=false;clearTimeout(sumir);
+  sumir=setTimeout(()=>{$("aviso").hidden=true;},3000);
+}
+function tela(montando){
+  $("montar").hidden=!montando;$("jogo").hidden=montando;
+  document.querySelectorAll("[data-modo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.modo===estado.modo));
+  $("trocar").hidden=estado.modo==="individual";
+  if(!montando){mostrar();return;}
+  clearTimeout(espera);
+  const time=estado.modo==="time";
+  $("ajuda").textContent=time?"Um time por linha, assim: Leões: Ana, Beto (de 2 a 4 times)":"Um apelido por linha (de 2 a 8 jogadores)";
+  $("nomes").value=lista().map(j=>time&&j.membros.length?`${j.nome}: ${j.membros.join(", ")}`:j.nome).join("\n")||(time?"Leões\nTigres":"Jogador 1\nJogador 2");
+}
+$("comecar").onclick=()=>{
+  const time=estado.modo==="time";
+  const linhas=$("nomes").value.split("\n").map(t=>t.trim()).filter(Boolean);
+  if(linhas.length<2||linhas.length>(time?4:8)){$("ajuda").textContent=time?"Escreva de 2 a 4 times.":"Escreva de 2 a 8 apelidos.";return;}
+  const antigos=lista();
+  estado.listas[estado.modo]=linhas.map(l=>{
+    const [nome,resto=""]=time?l.split(":"):[l];
+    const membros=resto.split(",").map(t=>t.trim()).filter(Boolean);
+    const velho=antigos.find(j=>j.nome===nome.trim().slice(0,16));
+    return velho?{...velho,membros}:novo(nome.trim().slice(0,16),membros);
+  });
+  estado.turno[estado.modo]=0;salvar();tela(false);
+};
+document.querySelectorAll("[data-modo]").forEach(b=>b.onclick=()=>{
+  if(respondida){estado.turno[estado.modo]++;respondida=false;}
+  estado.modo=b.dataset.modo;salvar();tela(!lista().length);
+});
+document.querySelector("form").onsubmit=ev=>{
+  ev.preventDefault();
+  if(respondida)return;
+  const t=$("resp").value.trim();
+  if(!/^\d+$/.test(t)){$("msg").className="no";$("msg").textContent="Digite um número inteiro.";return;}
+  respondida=true;delete abertas[agente+$("nivel").value];
+  const p=daVez(),certo=Number(t)===atual.resposta;
+  certo?p.a++:p.e++;p.seq=certo?p.seq+1:0;
+  const elogios=["🎉 Uau! Você acertou!","🌟 Parabéns! Mandou muito bem!","🥳 Isso aí! Resposta certa!"];
+  $("msg").className=certo?"ok":"no";
+  $("msg").textContent=certo?elogios[sorteio(0,2)]:`🧡 Quase! A resposta certa é ${atual.resposta}. Vamos para a próxima!`;
+  conferir(p);placar(p);salvar();
+  $("enviar").disabled=true;$("resp").focus();
+  espera=setTimeout(()=>{estado.turno[estado.modo]++;salvar();mostrar();},certo?1500:3500);
+};
+document.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>{
+  if(respondida)estado.turno[estado.modo]++;
+  op=b.dataset.op;mostrar();$("resp").focus();});
+$("nivel").onchange=()=>{if(respondida)estado.turno[estado.modo]++;mostrar();};
+$("trocar").onclick=()=>tela(true);
+$("zerar").onclick=()=>{lista().forEach(p=>p.a=p.e=p.seq=0);salvar();placar();};
+tela(!lista().length);
+</script>
+<script>
+// brilho no acerto e carinha triste no erro: observa a mensagem do jogo
+(() => {
+  const msg = document.getElementById("msg");
+  const css = document.createElement("style");
+  css.textContent = `#festa{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#festa.brilho{background:radial-gradient(circle,#fffbe0 0,#b9f6a8cc 35%,transparent 70%);animation:clarao 1.4s ease-out forwards}
+#festa span{position:absolute;font-size:2.4rem;animation:voar 1.3s ease-out forwards}
+#festa b{font-size:6rem;animation:pulo .6s ease-out}
+#festa.triste b{background:#ffd9a3;border-radius:50%;padding:0 20px;animation:balanco .9s ease-in-out}
+@keyframes clarao{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes voar{from{transform:translate(0,0) scale(.2)}to{transform:translate(var(--x),var(--y)) scale(1.3) rotate(180deg);opacity:0}}
+@keyframes pulo{from{transform:scale(0)}70%{transform:scale(1.3)}}
+@keyframes balanco{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){#festa,#festa *{animation:none!important}#festa span{display:none}}`;
+  document.head.append(css);
+  let fim;
+  function efeito(certo) {
+    document.getElementById("festa")?.remove();
+    clearTimeout(fim);
+    const f = document.createElement("div");
+    f.id = "festa"; f.className = certo ? "brilho" : "triste"; f.setAttribute("aria-hidden", "true");
+    f.innerHTML = `<b>${certo ? "🤩" : "😔"}</b>`;
+    for (let i = 0; certo && i < 18; i++) {
+      const s = document.createElement("span"), ang = i / 18 * 2 * Math.PI, r = 110 + (i % 3) * 60;
+      s.textContent = ["✨", "⭐", "🌟"][i % 3];
+      s.style.setProperty("--x", Math.cos(ang) * r + "px");
+      s.style.setProperty("--y", Math.sin(ang) * r + "px");
+      f.append(s);
+    }
+    document.body.append(f);
+    fim = setTimeout(() => f.remove(), certo ? 1400 : 1800);
+  }
+  new MutationObserver(() => {
+    if (msg.classList.contains("ok")) efeito(true);
+    else if (msg.classList.contains("no") && msg.textContent.includes("Quase")) efeito(false);
+  }).observe(msg, { childList: true });
+})();
+</script>
+</body></html>
